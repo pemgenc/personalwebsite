@@ -36,6 +36,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    img { max-width: 100%; }
     a { color: inherit; }
     button { font: inherit; }
 
@@ -87,6 +88,7 @@
     .brand-mark {
       display: grid;
       place-items: center;
+      flex: 0 0 30px;
       width: 30px;
       height: 30px;
       border-radius: 9px;
@@ -95,7 +97,12 @@
       font: 800 13px var(--mono);
     }
 
-    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 22px;
+    }
 
     .nav-links a {
       color: var(--muted);
@@ -120,9 +127,13 @@
       font-size: clamp(42px, 7vw, 76px);
       line-height: 1;
       letter-spacing: -.065em;
+      overflow-wrap: anywhere;
     }
 
-    .section { padding-block: 72px; border-top: 1px solid var(--line); }
+    .section {
+      padding-block: 72px;
+      border-top: 1px solid var(--line);
+    }
 
     .section-heading {
       display: flex;
@@ -157,7 +168,7 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: 250px 1fr;
+      grid-template-columns: 250px minmax(0, 1fr);
       align-items: start;
       gap: 48px;
     }
@@ -195,7 +206,7 @@
     }
 
     .profile-caption span:last-child { color: var(--accent); }
-    .about-content { max-width: 720px; }
+    .about-content { max-width: 720px; min-width: 0; }
     .about-copy { color: #aeb4ac; font-size: 15px; }
     .about-copy p:first-child { margin-top: 0; }
 
@@ -216,7 +227,12 @@
       text-transform: uppercase;
     }
 
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
 
     .filter-button {
       padding: 8px 13px;
@@ -238,7 +254,7 @@
 
     .publication, .news-item {
       display: grid;
-      grid-template-columns: 110px 1fr auto;
+      grid-template-columns: 110px minmax(0, 1fr) auto;
       align-items: start;
       gap: 24px;
       padding: 22px 0;
@@ -259,9 +275,15 @@
       font-weight: 650;
       line-height: 1.35;
       letter-spacing: -.02em;
+      overflow-wrap: anywhere;
     }
 
-    .item-detail { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+    .item-detail {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
 
     .item-type {
       display: inline-flex;
@@ -278,7 +300,11 @@
     .item-link { color: var(--accent); text-decoration: none; }
     .item-link:hover { text-decoration: underline; }
 
-    .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
 
     .insight-card {
       min-height: 225px;
@@ -305,7 +331,11 @@
     .insight-card p { margin: 0; color: var(--muted); font-size: 13px; }
     .read-more { margin-top: auto; padding-top: 22px; color: var(--accent); font-size: 12px; }
 
-    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
 
     .photo-card {
       display: block;
@@ -365,6 +395,7 @@
     }
 
     .viewer-close {
+      flex: 0 0 auto;
       padding: 7px 11px;
       border: 1px solid var(--line);
       border-radius: 999px;
@@ -402,35 +433,73 @@
 
     .back-top { color: var(--accent); text-decoration: none; }
 
-    @media (max-width: 780px) {
-      .nav { min-height: 64px; }
+    @media (max-width: 900px) {
+      .nav { gap: 16px; }
       .nav-links { gap: 14px; }
-      .nav-links a { font-size: 12px; }
-      .about-grid { grid-template-columns: 210px 1fr; gap: 28px; }
-      .insight-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 210px minmax(0, 1fr); gap: 28px; }
+      .insight-grid, .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 110px; }
       .container { width: min(calc(100% - 32px), var(--max-width)); }
-      .nav { align-items: flex-start; padding-block: 13px; }
-      .nav-links { justify-content: flex-end; flex-wrap: wrap; gap: 8px 12px; }
-      .nav-links a { font-size: 11px; }
+
+      .nav {
+        min-height: 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding-block: 12px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+      }
+
+      .nav-links a { font-size: 12px; }
       .nav-contact { display: none !important; }
+
       .page-intro { padding-block: 50px 36px; }
       .section { padding-block: 54px; }
       .section-heading { display: block; }
       .section-note { margin-top: 14px; }
-      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+
+      .about-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
       .profile-card { max-width: 260px; }
       .profile-photo-wrap { aspect-ratio: 1 / 1; }
-      .publication, .news-item { grid-template-columns: 1fr auto; gap: 8px 14px; }
+
+      .publication, .news-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 14px;
+      }
+
       .publication .meta, .news-item .meta { grid-column: 1 / -1; }
       .publication .item-type, .news-item .item-type { grid-column: 2; grid-row: 2; }
-      .publication > div:not(.meta), .news-item > div:not(.meta) { grid-column: 1; grid-row: 2; }
-      .insight-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .publication > div:not(.meta), .news-item > div:not(.meta) {
+        grid-column: 1;
+        grid-row: 2;
+        min-width: 0;
+      }
+
       .insight-card { min-height: 190px; }
       .photo-card img { aspect-ratio: 16 / 10; }
       footer { flex-direction: column; }
+    }
+
+    @media (max-width: 420px) {
+      .insight-grid, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+      .publication, .news-item { grid-template-columns: minmax(0, 1fr); }
+      .publication .meta, .news-item .meta,
+      .publication > div:not(.meta), .news-item > div:not(.meta),
+      .publication .item-type, .news-item .item-type {
+        grid-column: 1;
+        grid-row: auto;
+      }
+      .item-type { justify-self: start; }
+      .viewer-caption { align-items: flex-start; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -497,7 +566,7 @@
       <div class="section-heading">
         <div>
           <span class="section-kicker">Work</span>
-          <h2>Publications & conferences</h2>
+          <h2>Publications &amp; conferences</h2>
         </div>
         <p class="section-note">Publications, conference contributions, and other work.</p>
       </div>
@@ -574,13 +643,10 @@
 
       about: [
         "👋 Hello, I am a technologist and entrepreneur, based in Türkiye, curious about exploring next-generation photonic systems, from innovative III-V semiconductor devices (laser diode, superluminescence diode, microLED, waveguides, PDs) to heterogeneously integrated platforms with silicon photonics chip and advanced laser applications. Co-founder and former CTO of Vivid Photonics, a Tyndall National Institute spin-out, with experience spanning R&D, product development, supply chain, industry engagement, investor relation, and commercialization. Recognized as a 2025 SPIE Startup Challenge finalist and active across the global semiconductor and photonics community (SPIE, IEEE, III-Nitrides). Featured in Optics.org, Laser Focus World, and Compound Semiconductor.",
-
-"",
-
-"",
-
-"",
-        "Areas of interest and application include:",
+        "",
+        "",
+        "",
+        "Areas of interest and application include:"
       ],
 
       focus: [
@@ -593,7 +659,10 @@
       ],
 
       contactLinks: [
-        { label: "LinkedIn", href: "https://www.linkedin.com/in/muhammet-g-36899369/?lipi=urn%3Ali%3Apage%3Ap_mwlite_profile_view_base_contact_details%3B2vsu%2FxEPS66RqaBMSeJ%2FzA%3D%3D" },
+        {
+          label: "LinkedIn",
+          href: "https://www.linkedin.com/in/muhammet-g-36899369/?lipi=urn%3Ali%3Apage%3Ap_mwlite_profile_view_base_contact_details%3B2vsu%2FxEPS66RqaBMSeJ%2FzA%3D%3D"
+        },
         { label: "Email", href: "mailto:iamgenc@protonmail.com" },
         { label: "Google Scholar", href: "https://scholar.google.com/" }
       ],
@@ -655,11 +724,11 @@
           detail: "S. Wakeel, P. E. Morrissey, K. Gradkowski, H. Y. Hwang, F. B. Atar, M. Genc, P. Ramaswamy, B. Corbett, P. O’Brien · Optical Components and Materials XXII · San Francisco, USA · Vol. 13362 · pp. 161–168 · March 2025",
           url: "https://doi.org/10.1117/12.3040736"
         },
-         {
+        {
           year: "2025",
           type: "Conference, SPIE",
           title: "Integration of light emitting diodes and transistors for next-generation display and lighting",
-          detail: "S. I. Rahman, M. Genc, M. Awwad, J. Chandan, B. Corbett, A. Armstrong, S. Rajan · “Integration of Light Emitting Diodes and Transistors for Next-Generation Display and Lighting · San Francisco, USA · January 2025",
+          detail: "S. I. Rahman, M. Genc, M. Awwad, J. Chandan, B. Corbett, A. Armstrong, S. Rajan · “Integration of Light Emitting Diodes and Transistors for Next-Generation Display and Lighting” · San Francisco, USA · January 2025",
           url: "https://doi.org/10.1117/12.3041751"
         },
         {
@@ -683,7 +752,7 @@
           detail: "Z. Li, B. Roycroft, C. Li, M. Genc, A. Hazarika, B. Kim, S. M. Lee, D. Hanser, B. Corbett · Laser Display, Imaging and Lighting Conference · Dublin · Ireland · USApp. 25–28 · June 2025",
           url: "https://doi.org/10.1007/978-981-96-9782-3_6"
         },
-         {
+        {
           year: "2025",
           type: "Conference",
           title: "GaN Photonic Devices and Integration for Near-Eye Immersive Displays",
@@ -697,7 +766,7 @@
           detail: "M. Genc*, Z. Li, A. Hazarika, J. S. D. Morales, K. Akşit, H. Y. Hwang, G. O’Carroll, B. Roycroft, B. M. Corbett · “P-129: ” · John Wiley & Sons Ltd. · San Jose, CA, USA · Conference Proceedings · 19 March 2025",
           url: "10.1002/sdtp.18592"
         },
-         {
+        {
           year: "2024",
           type: "Journal",
           title: "Micro-transfer printing of thick optical components using a tether-free UV-curable approach",
@@ -732,14 +801,14 @@
           detail: "S. Wakeel, P. E. Morrisey, M. Genc, P. Ramaswamy, R. Bernson, K. Gradkowski, B. Corbett, P. O’Brien · Journal of Optical Microsystems · Vol. 4, Issue 1, 011003 · November 2023",
           url: "https://doi.org/10.1117/1.JOM.4.1.011003"
         },
-         {
+        {
           year: "2023",
           type: "Journal",
           title: "Continuous‐Wave Operation of 457 nm InGaN Laser Diodes with Etched Facet Mirrors for On‐Chip Photonics",
           detail: "M. Genc*, V. Z. Zubialevich, A. Hazarika, P. J. Parbrook, B. Corbett, Z. Li · Advanced Photonics Research · Vol. 4, Issue 12 · Article 2300208 · December 2023",
           url: "https://doi.org/10.1002/adpr.202300208"
         },
-         {
+        {
           year: "2022",
           type: "Conference",
           title: "Facet Etch Optimization for III-Nitride Integrated Lasers",
@@ -760,7 +829,7 @@
           detail: "M. Genç, V. Sheremet, M. Elçi, A. E. Kasapoğlu, İ. Altuntaş, İ. Demir, G. Eğin, S. İslamoğlu, E. Gür, N. Muzafferoğlu, S. Elagöz, O. Gülseren, A. Aydınlı · Superlattices and Microstructures · Vol. 128 · pp. 9–13 · April 2019",
           url: "10.1016/j.spmi.2019.01.008"
         },
-         {
+        {
           year: "2017",
           type: "Journal",
           title: "The role of ITO resistivity on current spreading and leakage in InGaN/GaN light emitting diodes",
@@ -852,13 +921,13 @@
           caption: "The world, through a cat’s eyes",
           location: "Travel · Berlin, Germany"
         },
-         {
+        {
           src: "images/men-in-black.jpg",
           alt: "Scene from a city visit",
           caption: "Men in black",
           location: "Travel · "
         },
-         {
+        {
           src: "images/The-brown-tones.jpg",
           alt: "Scene from a city visit",
           caption: "The brown tones",
